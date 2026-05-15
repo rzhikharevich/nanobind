@@ -173,12 +173,20 @@ NB_INLINE PyObject *func_create(Func &&func, Return (*)(Args...),
     using cast_out = make_caster<
         std::conditional_t<std::is_void_v<Return>, void_type, Return>>;
 
+    constexpr auto descr_out = [] () constexpr {
+        if constexpr (std::is_pointer_v<Return>) {
+            return optional_name(cast_out::Name);
+        } else {
+            return cast_out::Name;
+        }
+    }();
+
     // Compile-time function signature
     static constexpr auto descr =
         const_name("(") +
         concat(type_descr(
             make_caster<remove_opt_mono_t<intrinsic_t<Args>>>::Name)...) +
-        const_name(") -> ") + cast_out::Name;
+        const_name(") -> ") + descr_out;
 
     // std::type_info for all function arguments
     const std::type_info* descr_types[descr.type_count() + 1];

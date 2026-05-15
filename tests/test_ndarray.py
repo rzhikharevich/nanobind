@@ -73,8 +73,8 @@ def test02_docstr():
     assert t.pass_bool.__doc__ == "pass_bool(array: ndarray[dtype=bool]) -> None"
     assert t.pass_float32_shaped.__doc__ == "pass_float32_shaped(array: ndarray[dtype=float32, shape=(3, *, 4)]) -> None"
     assert t.pass_float32_shaped_ordered.__doc__ == "pass_float32_shaped_ordered(array: ndarray[dtype=float32, shape=(*, *, 4), order='C']) -> None"
-    assert t.check_device.__doc__ == ("check_device(arg: ndarray[device='cpu'], /) -> str\n"
-                                      "check_device(arg: ndarray[device='cuda'], /) -> str")
+    assert t.check_device.__doc__ == ("check_device(arg: ndarray[device='cpu'], /) -> str | None\n"
+                                      "check_device(arg: ndarray[device='cuda'], /) -> str | None")
 
 
 @needs_numpy
